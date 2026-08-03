@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment & Shipping | URBAN PLANET</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <style>
+        /* --- PAGE HEADER --- */
+        .page-header {
+            text-align: center;
+            padding: 100px 20px 60px;
+        }
+
+        .page-header h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .page-header p {
+            color: var(--grey-dark);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* --- PROCESS STEPS --- */
+        .process-container {
+            max-width: var(--max-width);
+            margin: 0 auto 100px;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .step-card {
+            padding: 50px 30px;
+            background: var(--white);
+            border: 1px solid var(--grey-medium);
+            transition: all var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--black);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-medium);
+        }
+
+        .step-card:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+        
+        .step-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            font-family: var(--font-heading);
+        }
+
+        .step-icon {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--black);
+        }
+
+        .step-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .step-desc {
+            font-size: 0.95rem;
+            color: var(--grey-dark);
+            line-height: 1.7;
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto 120px;
+            padding: 0 5%;
+        }
+
+        .faq-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--grey-medium);
+        }
+
+        .faq-question {
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 25px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            color: var(--grey-dark);
+        }
+
+        .faq-answer {
+            color: var(--grey-dark);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-medium);
+        }
+        
+        .faq-answer-inner {
+            padding-bottom: 25px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .process-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .process-container {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">URBAN PLANET</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="collections.html">Collections</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-user"></i>
+            <div class="cart-icon-container" onclick="openCheckout()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartBadge">0</span>
+            </div>
+            <i class="fa-solid fa-bars mobile-menu-btn"></i>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu-overlay">
+        <i class="fa-solid fa-xmark mobile-menu-close"></i>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="page-header">
+            <h1>The VIP Experience</h1>
+            <p>To ensure a personalized fit and flawless delivery, we handle all orders directly through our dedicated WhatsApp concierge.</p>
+        </div>
+
+        <!-- 4-STEP PROCESS -->
+        <section class="process-container">
+
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <i class="fa-solid fa-bag-shopping step-icon"></i>
+                <h3 class="step-title">Curate Your Bag</h3>
+                <p class="step-desc">Browse our collections and add your desired pieces to your shopping bag. Select your sizes and preferred colors.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <i class="fa-brands fa-whatsapp step-icon" style="color: var(--whatsapp);"></i>
+                <h3 class="step-title">Submit Order</h3>
+                <p class="step-desc">Click checkout to instantly format your order details. This will securely open a direct chat with our style advisors.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <i class="fa-solid fa-user-tie step-icon"></i>
+                <h3 class="step-title">Concierge Review</h3>
+                <p class="step-desc">A human advisor will confirm stock availability, verify your sizing, and provide a precise delivery timeline.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <i class="fa-solid fa-box-open step-icon"></i>
+                <h3 class="step-title">Pay on Delivery</h3>
+                <p class="step-desc">Your order is dispatched immediately. Payment is collected securely via Cash or Card only when the package reaches your door.</p>
+            </div>
+
+        </section>
+
+        <!-- PAYMENT FAQ -->
+        <section class="faq-section">
+            <h2 class="faq-title">Payment & Shipping FAQ</h2>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Do you accept credit cards online?
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        To maintain our highly personalized service and prevent automated fraudulent orders, we do not process payments through standard online gateways. All payments are finalized securely through our concierge team upon delivery or via direct transfer.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What payment methods do you accept on delivery?
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Our verified couriers accept Cash, Major Credit/Debit Cards (via secure mobile terminal), and local digital payment apps (e.g., Apple Pay, Google Pay) at the exact time of delivery.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Can I pay in advance via bank transfer?
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Yes. If you wish to gift an item or prefer to settle the invoice prior to delivery, our WhatsApp concierge can generate a secure, one-time bank transfer link or provide wire transfer details for you.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How long does shipping take?
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        For domestic orders, our complimentary express shipping typically arrives within 1-2 business days. International orders are handled via DHL Express and generally take 3-5 business days. Your concierge will provide an exact timeline during checkout.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>URBAN PLANET</h4>
+                <p>Redefining modern luxury with elevated essentials designed for a timeless wardrobe.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="shop.html">All Collection</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Knitwear</a></li>
+                    <li><a href="#">Outerwear</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Client Care</h4>
+                <ul>
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="payment.html">Shipping & Returns</a></li>
+                    <li><a href="payment.html">Payment Information</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 URBAN PLANET. All rights reserved.
+        </div>
+    </footer>
+
+            <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <i class="fa-solid fa-xmark close-search" onclick="closeSearch()"></i>
+        <div class="search-content">
+            <h2 style="font-family: var(--font-heading); font-size: 3rem; margin-bottom: 20px;">What are you looking for?</h2>
+            <form onsubmit="handleSearch(event)" class="search-form">
+                <input type="text" id="searchInput" placeholder="Search products..." required>
+                <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PROFILE DRAWER -->
+    <div class="drawer-overlay" id="profileOverlay" onclick="closeProfile()"></div>
+    <div class="profile-drawer" id="profileDrawer">
+        <div class="cart-drawer-header">
+            <h3>My Account</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeProfile()"></i>
+        </div>
+        <div class="cart-drawer-body">
+            <form class="profile-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="example@urbanplanet.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+                <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--grey-dark);">
+                    Don't have an account? <a href="#" style="color: var(--black); text-decoration: underline;" onclick="alert('Account creation mocked!')">Create one</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeCheckout()"></div>
+    <div class="cart-drawer" id="globalCheckoutDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Bag</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeCheckout()"></i>
+        </div>
+        
+        <div class="cart-drawer-body">
+            <div id="globalCartSummary" style="margin-bottom: 25px;">
+                <!-- Cart items will inject here -->
+            </div>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="globalCustomerName" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="globalCustomerPhone" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <div class="form-group">
+                <label>Shipping Address *</label>
+                <textarea id="globalCustomerAddress" rows="3" placeholder="123 Fashion St, NY 10001" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Payment Method *</label>
+                <select id="globalPaymentMethod" onchange="toggleGlobalUpiField()" style="width: 100%; padding: 15px; border: 1px solid var(--grey-medium); background: var(--white); font-family: inherit; font-size: 0.95rem; outline: none;">
+                    <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="globalUpiGroup" style="display: none; margin-top: 15px;">
+                <label>Select UPI App *</label>
+                <div class="upi-options">
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Google Pay"> 
+                        <i class="fa-brands fa-google-pay" style="font-size:1.5rem; color:#4285F4;"></i> GPay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Apple Pay"> 
+                        <i class="fa-brands fa-apple-pay" style="font-size:1.5rem;"></i> Apple Pay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="PhonePe"> 
+                        <i class="fa-solid fa-p" style="font-size:1.2rem; color:#5f259f;"></i> PhonePe
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Paytm"> 
+                        <span style="font-weight:700; color:#002970;">Paytm</span>
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Amazon Pay"> 
+                        <i class="fa-brands fa-amazon-pay" style="font-size:1.5rem; color:#FF9900;"></i> Amazon
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:600; font-family:var(--font-heading); margin-bottom: 20px;">
+                <span>Total</span>
+                <span id="drawerTotalAmount">$0.00</span>
+            </div>
+            <button class="btn" onclick="completeOrder()" style="width: 100%;">
+                Complete Order
+            </button>
+        </div>
+    </div>
+
+    <!-- THEME JS -->
+    <script src="assets/js/theme.js"></script>
+    <script>
+        function toggleFaq(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('i');
+
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.classList.replace('fa-minus', 'fa-plus');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.replace('fa-plus', 'fa-minus');
+            }
+        }
+    </script>
+</body>
+
+</html>

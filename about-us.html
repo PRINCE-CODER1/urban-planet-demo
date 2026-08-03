@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | URBAN PLANET</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <style>
+        /* --- ABOUT HERO --- */
+        .about-hero {
+            text-align: center;
+            padding: 120px 5% 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-hero h1 {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .about-hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--grey-dark);
+            line-height: 1.8;
+        }
+
+        /* --- SPLIT SECTIONS --- */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            max-width: var(--max-width);
+            margin: 0 auto 120px;
+            gap: 100px;
+            padding: 0 5%;
+        }
+
+        .split-image-wrapper {
+            width: 100%;
+            height: 80vh;
+            min-height: 600px;
+            overflow: hidden;
+            background: var(--grey-light);
+        }
+
+        .split-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .split-section:hover .split-image-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .split-content {
+            padding: 40px 0;
+        }
+
+        .split-subtitle {
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .split-title {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            line-height: 1.1;
+        }
+
+        .split-text {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: var(--grey-dark);
+            line-height: 1.8;
+        }
+        
+        .text-right .split-content {
+            order: 2;
+        }
+        
+        .text-right .split-image-wrapper {
+            order: 1;
+        }
+
+        /* --- FOUNDER QUOTE --- */
+        .founder-section {
+            padding: 120px 5%;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto 120px;
+            border-top: 1px solid var(--grey-medium);
+            border-bottom: 1px solid var(--grey-medium);
+        }
+
+        blockquote {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            line-height: 1.3;
+            color: var(--black);
+            margin-bottom: 40px;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .founder-name {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: var(--black);
+            font-family: var(--font-main);
+        }
+
+        .founder-title {
+            font-size: 0.9rem;
+            color: var(--grey-dark);
+            margin-top: 5px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .about-hero h1 {
+                font-size: 4rem;
+            }
+
+            blockquote {
+                font-size: 2.8rem;
+            }
+
+            .split-section {
+                gap: 50px;
+            }
+
+            .split-image-wrapper {
+                height: 60vh;
+                min-height: 400px;
+            }
+
+            .split-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 3rem;
+            }
+
+            .about-hero {
+                padding: 80px 5% 40px;
+            }
+
+            .split-section {
+                grid-template-columns: 1fr;
+                margin-bottom: 80px;
+                gap: 30px;
+            }
+            
+            .text-right .split-content {
+                order: 2;
+            }
+            .text-right .split-image-wrapper {
+                order: 1;
+            }
+            
+            /* On mobile, usually better if image is always first */
+            .text-left .split-content {
+                order: 2;
+            }
+            .text-left .split-image-wrapper {
+                order: 1;
+            }
+
+            .split-content {
+                padding: 20px 0;
+            }
+
+            blockquote {
+                font-size: 2.2rem;
+            }
+
+            .founder-section {
+                padding: 80px 5%;
+                margin-bottom: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">URBAN PLANET</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="collections.html">Collections</a>
+            <a href="about-us.html" class="active">About</a>
+            <a href="contact-us.html">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-user"></i>
+            <div class="cart-icon-container" onclick="openCheckout()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartBadge">0</span>
+            </div>
+            <i class="fa-solid fa-bars mobile-menu-btn"></i>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu-overlay">
+        <i class="fa-solid fa-xmark mobile-menu-close"></i>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="about-hero">
+            <h1>Redefining Modern Luxury</h1>
+            <p>Born from a desire to strip away the excess, URBAN PLANET creates elevated essentials designed to form the foundation of a timeless, uncompromising wardrobe.</p>
+        </section>
+
+        <!-- SPLIT SECTION 1: Image Left, Text Right -->
+        <section class="split-section text-right">
+            <div class="split-image-wrapper">
+                <img src="assets/images/hero_fall_collection.png"
+                    alt="Fashion Atelier">
+            </div>
+            <div class="split-content">
+                <div class="split-subtitle">Our Heritage</div>
+                <h2 class="split-title">Crafted with Intention.</h2>
+                <p class="split-text">We believe that true luxury lies in the details. Every piece we create is the result of months of meticulous development, sourcing only the finest materials from heritage mills across Italy and Japan.</p>
+                <p class="split-text">We bypass the traditional fashion calendar, favoring a slow-fashion approach that prioritizes permanence over trends. Our garments are designed not just to be worn, but to be lived in and passed down.</p>
+            </div>
+        </section>
+
+        <!-- FOUNDER QUOTE -->
+        <section class="founder-section">
+            <blockquote>
+                “True elegance is a process of elimination. We don't design to add noise to your wardrobe; we design to bring absolute clarity.”
+            </blockquote>
+            <div class="founder-name">Amelia Laurent</div>
+            <div class="founder-title">Founder & Creative Director</div>
+        </section>
+
+        <!-- SPLIT SECTION 2: Text Left, Image Right -->
+        <section class="split-section text-left">
+            <div class="split-content">
+                <div class="split-subtitle">The Atelier</div>
+                <h2 class="split-title">Uncompromising Quality.</h2>
+                <p class="split-text">Transparency is the fabric of our brand. We partner exclusively with family-owned factories that share our obsessive commitment to ethical craftsmanship and environmental stewardship.</p>
+                <p class="split-text">From our traceable Mongolian cashmere to our organic cotton jerseys, we ensure that the hands that craft our clothing are respected just as much as the people who wear them.</p>
+                <a href="shop.html" class="btn-outline" style="margin-top: 20px;">Explore the Collection</a>
+            </div>
+            <div class="split-image-wrapper">
+                <img src="assets/images/silk_midi_dress.png"
+                    alt="Minimalist Fashion Detail">
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>URBAN PLANET</h4>
+                <p>Redefining modern luxury with elevated essentials designed for a timeless wardrobe.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="shop.html">All Collection</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Knitwear</a></li>
+                    <li><a href="#">Outerwear</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Client Care</h4>
+                <ul>
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="payment.html">Shipping & Returns</a></li>
+                    <li><a href="payment.html">Payment Information</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 URBAN PLANET. All rights reserved.
+        </div>
+    </footer>
+
+            <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <i class="fa-solid fa-xmark close-search" onclick="closeSearch()"></i>
+        <div class="search-content">
+            <h2 style="font-family: var(--font-heading); font-size: 3rem; margin-bottom: 20px;">What are you looking for?</h2>
+            <form onsubmit="handleSearch(event)" class="search-form">
+                <input type="text" id="searchInput" placeholder="Search products..." required>
+                <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PROFILE DRAWER -->
+    <div class="drawer-overlay" id="profileOverlay" onclick="closeProfile()"></div>
+    <div class="profile-drawer" id="profileDrawer">
+        <div class="cart-drawer-header">
+            <h3>My Account</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeProfile()"></i>
+        </div>
+        <div class="cart-drawer-body">
+            <form class="profile-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="example@urbanplanet.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+                <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--grey-dark);">
+                    Don't have an account? <a href="#" style="color: var(--black); text-decoration: underline;" onclick="alert('Account creation mocked!')">Create one</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeCheckout()"></div>
+    <div class="cart-drawer" id="globalCheckoutDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Bag</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeCheckout()"></i>
+        </div>
+        
+        <div class="cart-drawer-body">
+            <div id="globalCartSummary" style="margin-bottom: 25px;">
+                <!-- Cart items will inject here -->
+            </div>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="globalCustomerName" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="globalCustomerPhone" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <div class="form-group">
+                <label>Shipping Address *</label>
+                <textarea id="globalCustomerAddress" rows="3" placeholder="123 Fashion St, NY 10001" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Payment Method *</label>
+                <select id="globalPaymentMethod" onchange="toggleGlobalUpiField()" style="width: 100%; padding: 15px; border: 1px solid var(--grey-medium); background: var(--white); font-family: inherit; font-size: 0.95rem; outline: none;">
+                    <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="globalUpiGroup" style="display: none; margin-top: 15px;">
+                <label>Select UPI App *</label>
+                <div class="upi-options">
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Google Pay"> 
+                        <i class="fa-brands fa-google-pay" style="font-size:1.5rem; color:#4285F4;"></i> GPay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Apple Pay"> 
+                        <i class="fa-brands fa-apple-pay" style="font-size:1.5rem;"></i> Apple Pay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="PhonePe"> 
+                        <i class="fa-solid fa-p" style="font-size:1.2rem; color:#5f259f;"></i> PhonePe
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Paytm"> 
+                        <span style="font-weight:700; color:#002970;">Paytm</span>
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Amazon Pay"> 
+                        <i class="fa-brands fa-amazon-pay" style="font-size:1.5rem; color:#FF9900;"></i> Amazon
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:600; font-family:var(--font-heading); margin-bottom: 20px;">
+                <span>Total</span>
+                <span id="drawerTotalAmount">$0.00</span>
+            </div>
+            <button class="btn" onclick="completeOrder()" style="width: 100%;">
+                Complete Order
+            </button>
+        </div>
+    </div>
+
+    <!-- THEME JS -->
+    <script src="assets/js/theme.js"></script>
+</body>
+
+</html>

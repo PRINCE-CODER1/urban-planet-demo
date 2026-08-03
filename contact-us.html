@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | URBAN PLANET</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <style>
+        /* --- PAGE HEADER --- */
+        .page-header {
+            text-align: center;
+            padding: 100px 20px 60px;
+        }
+
+        .page-header h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .page-header p {
+            color: var(--grey-dark);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* --- CONTACT CONTAINER (GRID) --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: var(--max-width);
+            margin: 0 auto 100px;
+            border-top: 1px solid var(--grey-medium);
+        }
+
+        /* --- LEFT: INFO & FORM --- */
+        .contact-content {
+            padding: 80px 5% 80px 10%;
+        }
+
+        .info-group {
+            margin-bottom: 50px;
+        }
+
+        .info-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .info-text {
+            color: var(--grey-dark);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--grey-medium);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--black);
+            transition: all var(--transition-medium);
+        }
+
+        .social-links a:hover {
+            background: var(--black);
+            color: var(--white);
+            border-color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .social-links a.whatsapp-link:hover {
+            background: var(--whatsapp);
+            border-color: var(--whatsapp);
+            color: var(--white);
+        }
+
+        /* Form Styling */
+        .contact-form {
+            margin-top: 60px;
+        }
+        
+        .contact-form h3 {
+            font-family: var(--font-main);
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-group-clean {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .form-group-clean label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            color: var(--grey-dark);
+        }
+
+        .form-group-clean input,
+        .form-group-clean textarea {
+            width: 100%;
+            padding: 15px 0;
+            border: none;
+            border-bottom: 1px solid var(--grey-medium);
+            background: transparent;
+            font-family: inherit;
+            font-size: 1.05rem;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-group-clean input:focus,
+        .form-group-clean textarea:focus {
+            border-bottom-color: var(--black);
+        }
+        
+        .form-group-clean input::placeholder,
+        .form-group-clean textarea::placeholder {
+            color: #ccc;
+        }
+
+        .btn-submit {
+            display: inline-block;
+            padding: 20px 40px;
+            background: var(--black);
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid var(--black);
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background: transparent;
+            color: var(--black);
+        }
+
+        /* --- RIGHT: GOOGLE MAP --- */
+        .contact-map {
+            width: 100%;
+            height: 100%;
+            min-height: 800px;
+            background: var(--grey-light);
+            border-left: 1px solid var(--grey-medium);
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%) contrast(1.1) opacity(0.85);
+            transition: filter var(--transition-medium);
+        }
+        
+        .contact-map iframe:hover {
+            filter: grayscale(50%) contrast(1.1) opacity(1);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                border-top: none;
+            }
+
+            .contact-content {
+                padding: 40px 5% 80px;
+            }
+
+            .contact-map {
+                min-height: 400px;
+                order: -1;
+                border-left: none;
+                border-bottom: 1px solid var(--grey-medium);
+            }
+
+            .page-header h1 {
+                font-size: 3rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">URBAN PLANET</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="collections.html">Collections</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html" class="active">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-user"></i>
+            <div class="cart-icon-container" onclick="openCheckout()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartBadge">0</span>
+            </div>
+            <i class="fa-solid fa-bars mobile-menu-btn"></i>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu-overlay">
+        <i class="fa-solid fa-xmark mobile-menu-close"></i>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="page-header">
+            <h1>Get in Touch</h1>
+            <p>Whether you have a question about our collections, need styling advice, or require assistance with an order, our dedicated team is here to assist you.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- LEFT: INFO & FORM -->
+            <div class="contact-content">
+
+                <div class="info-group">
+                    <div class="info-title">The Flagship Store</div>
+                    <div class="info-text">
+                        123 Fashion Avenue, Suite 400<br>
+                        New York, NY 10001<br>
+                        United States
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-title">Operating Hours</div>
+                    <div class="info-text">
+                        Monday - Friday: 10:00 AM – 7:00 PM (EST)<br>
+                        Saturday: 11:00 AM – 6:00 PM (EST)<br>
+                        Sunday: Closed
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-title">Connect With Us</div>
+                    <div class="social-links">
+                        <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-link" title="Chat on WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.instagram.com/urbanplanet_official" target="_blank" title="Follow on Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="mailto:concierge@urbanplanet.com" title="Send an Email">
+                            <i class="fa-regular fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CONTACT FORM -->
+                <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+                    <h3>Send a Message</h3>
+                    <div class="form-row">
+                        <div class="form-group-clean">
+                            <label for="fName">First Name</label>
+                            <input type="text" id="fName" required placeholder="Jane">
+                        </div>
+                        <div class="form-group-clean">
+                            <label for="lName">Last Name</label>
+                            <input type="text" id="lName" required placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-group-clean">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="jane.doe@example.com">
+                    </div>
+
+                    <div class="form-group-clean">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" required placeholder="Order Inquiry">
+                    </div>
+
+                    <div class="form-group-clean">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="4" required placeholder="How can we help you today?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Submit Inquiry</button>
+                </form>
+
+            </div>
+
+            <!-- RIGHT: GOOGLE MAP -->
+            <div class="contact-map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.1583091352!2d-74.11976373946229!3d40.69766374859258!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1689260538965!5m2!1sen!2sus"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>URBAN PLANET</h4>
+                <p>Redefining modern luxury with elevated essentials designed for a timeless wardrobe.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="shop.html">All Collection</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Knitwear</a></li>
+                    <li><a href="#">Outerwear</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Client Care</h4>
+                <ul>
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="payment.html">Shipping & Returns</a></li>
+                    <li><a href="payment.html">Payment Information</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 URBAN PLANET. All rights reserved.
+        </div>
+    </footer>
+
+            <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <i class="fa-solid fa-xmark close-search" onclick="closeSearch()"></i>
+        <div class="search-content">
+            <h2 style="font-family: var(--font-heading); font-size: 3rem; margin-bottom: 20px;">What are you looking for?</h2>
+            <form onsubmit="handleSearch(event)" class="search-form">
+                <input type="text" id="searchInput" placeholder="Search products..." required>
+                <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PROFILE DRAWER -->
+    <div class="drawer-overlay" id="profileOverlay" onclick="closeProfile()"></div>
+    <div class="profile-drawer" id="profileDrawer">
+        <div class="cart-drawer-header">
+            <h3>My Account</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeProfile()"></i>
+        </div>
+        <div class="cart-drawer-body">
+            <form class="profile-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="example@urbanplanet.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+                <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--grey-dark);">
+                    Don't have an account? <a href="#" style="color: var(--black); text-decoration: underline;" onclick="alert('Account creation mocked!')">Create one</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeCheckout()"></div>
+    <div class="cart-drawer" id="globalCheckoutDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Bag</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeCheckout()"></i>
+        </div>
+        
+        <div class="cart-drawer-body">
+            <div id="globalCartSummary" style="margin-bottom: 25px;">
+                <!-- Cart items will inject here -->
+            </div>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="globalCustomerName" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="globalCustomerPhone" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <div class="form-group">
+                <label>Shipping Address *</label>
+                <textarea id="globalCustomerAddress" rows="3" placeholder="123 Fashion St, NY 10001" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Payment Method *</label>
+                <select id="globalPaymentMethod" onchange="toggleGlobalUpiField()" style="width: 100%; padding: 15px; border: 1px solid var(--grey-medium); background: var(--white); font-family: inherit; font-size: 0.95rem; outline: none;">
+                    <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="globalUpiGroup" style="display: none; margin-top: 15px;">
+                <label>Select UPI App *</label>
+                <div class="upi-options">
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Google Pay"> 
+                        <i class="fa-brands fa-google-pay" style="font-size:1.5rem; color:#4285F4;"></i> GPay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Apple Pay"> 
+                        <i class="fa-brands fa-apple-pay" style="font-size:1.5rem;"></i> Apple Pay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="PhonePe"> 
+                        <i class="fa-solid fa-p" style="font-size:1.2rem; color:#5f259f;"></i> PhonePe
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Paytm"> 
+                        <span style="font-weight:700; color:#002970;">Paytm</span>
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Amazon Pay"> 
+                        <i class="fa-brands fa-amazon-pay" style="font-size:1.5rem; color:#FF9900;"></i> Amazon
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:600; font-family:var(--font-heading); margin-bottom: 20px;">
+                <span>Total</span>
+                <span id="drawerTotalAmount">$0.00</span>
+            </div>
+            <button class="btn" onclick="completeOrder()" style="width: 100%;">
+                Complete Order
+            </button>
+        </div>
+    </div>
+
+    <!-- THEME JS -->
+    <script src="assets/js/theme.js"></script>
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const btn = document.querySelector('.btn-submit');
+            const originalText = btn.innerText;
+
+            btn.innerText = "Message Sent Successfully";
+            btn.style.background = "var(--whatsapp)"; 
+            btn.style.borderColor = "var(--whatsapp)";
+            btn.style.color = "var(--white)";
+
+            document.getElementById('contactForm').reset();
+
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "var(--black)";
+                btn.style.borderColor = "var(--black)";
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

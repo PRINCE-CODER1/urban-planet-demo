@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashmere Turtleneck | URBAN PLANET</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <style>
+        /* --- PRODUCT PAGE GRID --- */
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: var(--max-width);
+            margin: 60px auto 100px;
+            padding: 0 5%;
+        }
+
+        /* --- LEFT: IMAGE GALLERY --- */
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .main-image-container {
+            width: 100%;
+            height: 75vh;
+            min-height: 500px;
+            background: var(--grey-light);
+            overflow: hidden;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity var(--transition-fast);
+        }
+
+        .thumbnail-list {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 130px;
+            object-fit: cover;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: all var(--transition-medium);
+            border: 2px solid transparent;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            opacity: 1;
+            border-color: var(--black);
+        }
+
+        /* --- RIGHT: PRODUCT DETAILS --- */
+        .product-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .breadcrumbs {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--grey-dark);
+            margin-bottom: 25px;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        .product-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--grey-dark);
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        .product-description {
+            font-size: 1.05rem;
+            color: var(--grey-dark);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /* --- PRODUCT FORM --- */
+        .product-form {
+            border-top: 1px solid var(--grey-medium);
+            padding-top: 35px;
+            margin-bottom: 40px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group select {
+            border-radius: 0;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 10L12 15L17 10" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 20px;
+            background: var(--black);
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid var(--black);
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            margin-top: 10px;
+        }
+
+        .btn-add:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* --- ACCORDION DETAILS --- */
+        .accordion-item {
+            border-bottom: 1px solid var(--grey-medium);
+        }
+
+        .accordion-header {
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: color var(--transition-fast);
+        }
+
+        .accordion-header:hover {
+            color: var(--grey-dark);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-medium);
+            color: var(--grey-dark);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .accordion-content p {
+            padding-bottom: 25px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                margin-top: 30px;
+            }
+
+            .main-image-container {
+                height: 60vh;
+                min-height: 400px;
+            }
+
+            .product-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">URBAN PLANET</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="collections.html">Collections</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-user"></i>
+            <div class="cart-icon-container" onclick="openCheckout()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartBadge">0</span>
+            </div>
+            <i class="fa-solid fa-bars mobile-menu-btn"></i>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu-overlay">
+        <i class="fa-solid fa-xmark mobile-menu-close"></i>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="product-container">
+
+        <!-- LEFT: IMAGE GALLERY -->
+        <div class="product-gallery">
+            <div class="main-image-container">
+                <img src="assets/images/cashmere_turtleneck.png"
+                    alt="Cashmere Turtleneck Front" class="main-image" id="mainImage">
+            </div>
+            <div class="thumbnail-list">
+                <img src="assets/images/cashmere_turtleneck.png"
+                    alt="Thumb 1" class="thumbnail active" onclick="changeImage(this)">
+                <!-- Other thumbnails can remain as placeholder or we can duplicate -->
+                <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1372&auto=format&fit=crop"
+                    alt="Thumb 2" class="thumbnail" onclick="changeImage(this)">
+                <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=1364&auto=format&fit=crop"
+                    alt="Thumb 3" class="thumbnail" onclick="changeImage(this)">
+            </div>
+        </div>
+
+        <!-- RIGHT: PRODUCT DETAILS & FORM -->
+        <div class="product-details">
+            <div class="breadcrumbs">Home / Shop / Knitwear / Cashmere Turtleneck</div>
+
+            <h1 class="product-title" id="prodName">Cashmere Turtleneck</h1>
+            <p class="product-price" id="prodPrice" data-price="185.00">$185.00</p>
+
+            <p class="product-description">
+                Elevate your winter wardrobe with our signature 100% Mongolian cashmere turtleneck. Spun for an
+                ultra-soft handle, this lightweight yet incredibly warm piece offers a relaxed, sophisticated drape
+                perfect for layering or wearing standalone.
+            </p>
+
+            <div class="product-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="colorSelect">Color</label>
+                        <select id="colorSelect">
+                            <option value="Oatmeal">Oatmeal</option>
+                            <option value="Midnight Black">Midnight Black</option>
+                            <option value="Charcoal">Charcoal</option>
+                            <option value="Camel">Camel</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sizeSelect">Size</label>
+                        <select id="sizeSelect">
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" value="1" min="1" max="10" style="width: 120px;">
+                </div>
+
+                <button class="btn-add" onclick="handleAddToBag()">Add to Bag</button>
+            </div>
+
+            <!-- ACCORDIONS -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Details & Care</span>
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+                <div class="accordion-content">
+                    <p>• 100% Grade-A Mongolian Cashmere<br>• Ribbed trims<br>• Slips on<br>• Hand wash cold or dry
+                        clean only<br>• Made in Italy</p>
+                </div>
+            </div>
+
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>URBAN PLANET</h4>
+                <p>Redefining modern luxury with elevated essentials designed for a timeless wardrobe.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="shop.html">All Collection</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Knitwear</a></li>
+                    <li><a href="#">Outerwear</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Client Care</h4>
+                <ul>
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="payment.html">Shipping & Returns</a></li>
+                    <li><a href="payment.html">Payment Information</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 URBAN PLANET. All rights reserved.
+        </div>
+    </footer>
+
+            <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <i class="fa-solid fa-xmark close-search" onclick="closeSearch()"></i>
+        <div class="search-content">
+            <h2 style="font-family: var(--font-heading); font-size: 3rem; margin-bottom: 20px;">What are you looking for?</h2>
+            <form onsubmit="handleSearch(event)" class="search-form">
+                <input type="text" id="searchInput" placeholder="Search products..." required>
+                <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PROFILE DRAWER -->
+    <div class="drawer-overlay" id="profileOverlay" onclick="closeProfile()"></div>
+    <div class="profile-drawer" id="profileDrawer">
+        <div class="cart-drawer-header">
+            <h3>My Account</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeProfile()"></i>
+        </div>
+        <div class="cart-drawer-body">
+            <form class="profile-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="example@urbanplanet.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+                <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--grey-dark);">
+                    Don't have an account? <a href="#" style="color: var(--black); text-decoration: underline;" onclick="alert('Account creation mocked!')">Create one</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeCheckout()"></div>
+    <div class="cart-drawer" id="globalCheckoutDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Bag</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeCheckout()"></i>
+        </div>
+        
+        <div class="cart-drawer-body">
+            <div id="globalCartSummary" style="margin-bottom: 25px;">
+                <!-- Cart items will inject here -->
+            </div>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="globalCustomerName" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="globalCustomerPhone" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <div class="form-group">
+                <label>Shipping Address *</label>
+                <textarea id="globalCustomerAddress" rows="3" placeholder="123 Fashion St, NY 10001" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Payment Method *</label>
+                <select id="globalPaymentMethod" onchange="toggleGlobalUpiField()" style="width: 100%; padding: 15px; border: 1px solid var(--grey-medium); background: var(--white); font-family: inherit; font-size: 0.95rem; outline: none;">
+                    <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+            
+            <div class="form-group" id="globalUpiGroup" style="display: none; margin-top: 15px;">
+                <label>Select UPI App *</label>
+                <div class="upi-options">
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Google Pay"> 
+                        <i class="fa-brands fa-google-pay" style="font-size:1.5rem; color:#4285F4;"></i> GPay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Apple Pay"> 
+                        <i class="fa-brands fa-apple-pay" style="font-size:1.5rem;"></i> Apple Pay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="PhonePe"> 
+                        <i class="fa-solid fa-p" style="font-size:1.2rem; color:#5f259f;"></i> PhonePe
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Paytm"> 
+                        <span style="font-weight:700; color:#002970;">Paytm</span>
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Amazon Pay"> 
+                        <i class="fa-brands fa-amazon-pay" style="font-size:1.5rem; color:#FF9900;"></i> Amazon
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:600; font-family:var(--font-heading); margin-bottom: 20px;">
+                <span>Total</span>
+                <span id="drawerTotalAmount">$0.00</span>
+            </div>
+            <button class="btn" onclick="completeOrder()" style="width: 100%;">
+                Complete Order
+            </button>
+        </div>
+    </div>
+
+    <!-- THEME JS -->
+    <script src="assets/js/theme.js"></script>
+    <script>
+        // --- PAGE SPECIFIC JS ---
+        
+        // Gallery Logic
+        function changeImage(element) {
+            const mainImg = document.getElementById('mainImage');
+            mainImg.style.opacity = '0';
+            
+            setTimeout(() => {
+                mainImg.src = element.src;
+                mainImg.style.opacity = '1';
+            }, 200);
+            
+            document.querySelectorAll('.thumbnail').forEach(img => img.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Accordion Logic
+        function toggleAccordion(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('i');
+
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.classList.replace('fa-minus', 'fa-plus');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.replace('fa-plus', 'fa-minus');
+            }
+        }
+
+        // Add to Bag wrapper
+        function handleAddToBag() {
+            const name = document.getElementById('prodName').innerText;
+            const price = parseFloat(document.getElementById('prodPrice').getAttribute('data-price'));
+            const color = document.getElementById('colorSelect').value;
+            const size = document.getElementById('sizeSelect').value;
+            const qty = parseInt(document.getElementById('quantity').value);
+
+            if (qty < 1) return;
+
+            // Uses global addToCart from theme.js
+            addToCart(name, price, qty, { color, size });
+            
+            // Visual feedback on button
+            const btn = document.querySelector('.btn-add');
+            const originalText = btn.innerText;
+            btn.innerText = "Added to Bag!";
+            btn.style.background = "var(--white)";
+            btn.style.color = "var(--black)";
+
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "var(--black)";
+                btn.style.color = "var(--white)";
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

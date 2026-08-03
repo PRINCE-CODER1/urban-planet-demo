@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN PLANET | Premium Fashion</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <style>
+        .hero {
+            height: 85vh;
+            background: url('assets/images/hero_fall_collection.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 30px;
+            color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 80px 0 50px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 0 5%;
+            max-width: var(--max-width);
+            margin: 0 auto 80px;
+        }
+
+        .product-card {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            margin-bottom: 20px;
+            transition: opacity var(--transition-fast);
+        }
+
+        .product-card:hover .product-image {
+            opacity: 0.8;
+        }
+
+        .product-title {
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-price {
+            color: var(--grey-dark);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .product-image {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">URBAN PLANET</a>
+        <nav class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="collections.html">Collections</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html">Contact</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass" onclick="openSearch()"></i>
+            <i class="fa-regular fa-user" onclick="openProfile()"></i>
+            <div class="cart-icon-container" onclick="openCheckout()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartBadge">0</span>
+            </div>
+            <i class="fa-solid fa-bars mobile-menu-btn"></i>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu-overlay">
+        <i class="fa-solid fa-xmark mobile-menu-close"></i>
+        <div class="mobile-nav-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about-us.html">About</a>
+            <a href="contact-us.html">Contact</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>The Fall Collection</h1>
+                <a href="shop.html" class="btn">Explore Now</a>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card fade-up delay-1">
+                <a href="product.html">
+                    <img src="assets/images/cashmere_turtleneck.png" alt="Cashmere Sweater" class="product-image">
+                </a>
+                <h3 class="product-title"><a href="product.html">Cashmere Turtleneck</a></h3>
+                <p class="product-price">$185.00</p>
+                <button onclick="addToCart('Cashmere Turtleneck', 185)"
+                    style="background: none; border: none; text-decoration: underline; cursor: pointer; text-transform: uppercase; font-size: 0.8rem; margin-top: 10px;">Add
+                    to Bag</button>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card fade-up delay-2">
+                <a href="product.html">
+                    <img src="assets/images/wool_overcoat.png" alt="Overcoat" class="product-image">
+                </a>
+                <h3 class="product-title"><a href="product.html">Wool Blend Overcoat</a></h3>
+                <p class="product-price">$290.00</p>
+                <button onclick="addToCart('Wool Blend Overcoat', 290)"
+                    style="background: none; border: none; text-decoration: underline; cursor: pointer; text-transform: uppercase; font-size: 0.8rem; margin-top: 10px;">Add
+                    to Bag</button>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card fade-up delay-3">
+                <a href="product.html">
+                    <img src="assets/images/silk_midi_dress.png" alt="Midi Dress" class="product-image">
+                </a>
+                <h3 class="product-title"><a href="product.html">Silk Midi Dress</a></h3>
+                <p class="product-price">$210.00</p>
+                <button onclick="addToCart('Silk Midi Dress', 210)"
+                    style="background: none; border: none; text-decoration: underline; cursor: pointer; text-transform: uppercase; font-size: 0.8rem; margin-top: 10px;">Add
+                    to Bag</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>URBAN PLANET</h4>
+                <p>Redefining modern luxury with elevated essentials designed for a timeless wardrobe.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="shop.html">All Collection</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Knitwear</a></li>
+                    <li><a href="#">Outerwear</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Client Care</h4>
+                <ul>
+                    <li><a href="contact-us.html">Contact Us</a></li>
+                    <li><a href="payment.html">Shipping & Returns</a></li>
+                    <li><a href="payment.html">Payment Information</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 URBAN PLANET. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <i class="fa-solid fa-xmark close-search" onclick="closeSearch()"></i>
+        <div class="search-content">
+            <h2 style="font-family: var(--font-heading); font-size: 3rem; margin-bottom: 20px;">What are you looking
+                for?</h2>
+            <form onsubmit="handleSearch(event)" class="search-form">
+                <input type="text" id="searchInput" placeholder="Search products..." required>
+                <button type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PROFILE DRAWER -->
+    <div class="drawer-overlay" id="profileOverlay" onclick="closeProfile()"></div>
+    <div class="profile-drawer" id="profileDrawer">
+        <div class="cart-drawer-header">
+            <h3>My Account</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeProfile()"></i>
+        </div>
+        <div class="cart-drawer-body">
+            <form class="profile-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="example@urbanplanet.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+                <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--grey-dark);">
+                    Don't have an account? <a href="#" style="color: var(--black); text-decoration: underline;"
+                        onclick="alert('Account creation mocked!')">Create one</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeCheckout()"></div>
+    <div class="cart-drawer" id="globalCheckoutDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Bag</h3>
+            <i class="fa-solid fa-xmark close-drawer" onclick="closeCheckout()"></i>
+        </div>
+
+        <div class="cart-drawer-body">
+            <div id="globalCartSummary" style="margin-bottom: 25px;">
+                <!-- Cart items will inject here -->
+            </div>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="globalCustomerName" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Shipping Address *</label>
+                <textarea id="globalCustomerAddress" rows="3" placeholder="123 Fashion St, NY 10001"
+                    required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Payment Method *</label>
+                <select id="globalPaymentMethod" onchange="toggleGlobalUpiField()"
+                    style="width: 100%; padding: 15px; border: 1px solid var(--grey-medium); background: var(--white); font-family: inherit; font-size: 0.95rem; outline: none;">
+                    <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                    <option value="UPI">UPI</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="globalUpiGroup" style="display: none; margin-top: 15px;">
+                <label>Select UPI App *</label>
+                <div class="upi-options">
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Google Pay">
+                        <i class="fa-brands fa-google-pay" style="font-size:1.5rem; color:#4285F4;"></i> GPay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Apple Pay">
+                        <i class="fa-brands fa-apple-pay" style="font-size:1.5rem;"></i> Apple Pay
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="PhonePe">
+                        <i class="fa-solid fa-p" style="font-size:1.2rem; color:#5f259f;"></i> PhonePe
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Paytm">
+                        <span style="font-weight:700; color:#002970;">Paytm</span>
+                    </label>
+                    <label class="payment-tile" onclick="selectUpiTile(this)">
+                        <input type="radio" name="globalUpiApp" value="Amazon Pay">
+                        <i class="fa-brands fa-amazon-pay" style="font-size:1.5rem; color:#FF9900;"></i> Amazon
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div
+                style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:600; font-family:var(--font-heading); margin-bottom: 20px;">
+                <span>Total</span>
+                <span id="drawerTotalAmount">$0.00</span>
+            </div>
+            <button class="btn" onclick="completeOrder()" style="width: 100%;">
+                Complete Order
+            </button>
+        </div>
+    </div>
+
+    <!-- THEME JS -->
+    <script src="assets/js/theme.js"></script>
+</body>
+
+</html>
